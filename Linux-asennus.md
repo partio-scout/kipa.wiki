@@ -10,14 +10,14 @@ Huom! Ohjeessa {{kipa_asennus}} viittaa kansioon, johon Kipa on asennettu (eli 2
   * Pythonin asennuksen jälkeen asenna pip, katso esim. ohjeet: https://stackoverflow.com/a/66719099
   * Pip:n asennuksen jälkeen asenna vaadittava versio Djangosta ajamalla kipa-kansiossa komento pip install -r requirements.txt
 4. Lisää /etc/apache2/apache2.conf tiedoston loppuun seuraavat rivit
-    
-`<Location "/kipa/">`
-  `SetHandler python-program`
-  `PythonHandler django.core.handlers.modpython`
-  `SetEnv DJANGO_SETTINGS_MODULE web.settings`
-  `PythonDebug On`
-  `PythonPath "['{{kipa_asennus}}/kipa', '{{kipa_asennus}}/kipa/web'] + sys.path"`
-`</Location>`
+        <Location "/kipa/">
+          SetHandler python-program
+      PythonHandler django.core.handlers.modpython
+      SetEnv DJANGO_SETTINGS_MODULE web.settings
+      PythonDebug On
+      PythonPath "['{{kipa_asennus}}/kipa', '{{kipa_asennus}}/kipa/web'] + sys.path"
+    </Location>
+
 
 5. Aja seuraavat komennot
 `chown www-data {{kipa_asennus}}/kipa/web`
