@@ -6,25 +6,26 @@ Huom! Ohjeessa {{kipa_asennus}} viittaa kansioon, johon Kipa on asennettu (eli 2
 
 1. Lataa Kipa lähdekoodi [GitHubista](https://github.com/partio-scout/kipa/archive/refs/heads/master.zip)
 2. Pura .zip tiedosto kansioon, johon haluat asentaa Kipa
-3. Asenna tarvittavat paketit komennolla sudo apt install apache2 python libapache2-mod-python mysql-server libmysqlclient-dev python-dev build-essential
+3. Asenna tarvittavat paketit komennolla `sudo apt install apache2 python libapache2-mod-python mysql-server libmysqlclient-dev python-dev build-essential`
   * Pythonin asennuksen jälkeen asenna pip, katso esim. ohjeet: https://stackoverflow.com/a/66719099
   * Pip:n asennuksen jälkeen asenna vaadittava versio Djangosta ajamalla kipa-kansiossa komento pip install -r requirements.txt
 4. Lisää /etc/apache2/apache2.conf tiedoston loppuun seuraavat rivit
+
         <Location "/kipa/">
           SetHandler python-program
-      PythonHandler django.core.handlers.modpython
-      SetEnv DJANGO_SETTINGS_MODULE web.settings
-      PythonDebug On
-      PythonPath "['{{kipa_asennus}}/kipa', '{{kipa_asennus}}/kipa/web'] + sys.path"
-    </Location>
-
+          PythonHandler django.core.handlers.modpython
+          SetEnv DJANGO_SETTINGS_MODULE web.settings
+          PythonDebug On
+          PythonPath "['{{kipa_asennus}}/kipa', '{{kipa_asennus}}/kipa/web'] + sys.path"
+        </Location>
 
 5. Aja seuraavat komennot
-`chown www-data {{kipa_asennus}}/kipa/web`
-`chown www-data {{kipa_asennus}}/kipa/web/tupa.db`
-`ln -s {{kipa_asennus}}/kipa/web/media /var/www/html/kipamedia`
 
-6. Käynnistä apache2 uudestaan komennolla sudo systemctl restart apache2
+        chown www-data {{kipa_asennus}}/kipa/web
+        chown www-data {{kipa_asennus}}/kipa/web/tupa.db
+        ln -s {{kipa_asennus}}/kipa/web/media /var/www/html/kipamedia
+
+6. Käynnistä apache2 uudestaan komennolla `sudo systemctl restart apache2`
 7. Kipa pitäisi toimia nyt osoitteessa localhost://kipa/
 
 ## Tästä eteenpäin 2012 kirjoitettua sisältöä, joka ei välttämättä ole ajantasaista
