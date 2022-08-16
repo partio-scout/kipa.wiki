@@ -1,4 +1,4 @@
-1. Luo itsellesi GitHubin personal access token [täältä](https://github.com/settings/apps) ja kirjaudu Docker-clientillä sisään GitHubin pakettivarantoon esimerkiksi komennolla `docker login ghcr.io`
+1. Luo itsellesi GitHubin personal access token [täältä](https://github.com/settings/tokens) ja kirjaudu Docker-clientillä sisään GitHubin pakettivarantoon esimerkiksi komennolla `docker login ghcr.io`
 2. Aja komento `docker run -d -p 3000:3000 -v kipa_db:/app/db --name kipa -d ghcr.io/partio-scout/kipa:latest`
 3. Mene selaimella osoitteeseen http://localhost:3000/kipa/ – voilá!
 
